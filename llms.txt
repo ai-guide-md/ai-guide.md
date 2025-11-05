@@ -1,0 +1,18 @@
+# ai-guide.md
+
+> A documentation specification that makes APIs, libraries, databases, and codebases immediately usable by AI agents through intent-to-action mappings.
+
+ai-guide.md is an open specification designed to minimize tokens-to-action for AI agents. Rather than parsing extensive human-oriented documentation, agents can use ai-guide.md files to find direct mappings between user intent and implementation.
+
+## Specification and Documentation
+- [Main Specification](https://ai-guide.md/): Complete technical specification, design principles, and implementation guidelines
+- [Getting Started Guide](https://ai-guide.md/#getting-started): Basic template and implementation steps
+- [Examples](https://ai-guide.md/#examples): REST API, database schema, React components, and CLI tool examples
+- [Implementation Considerations](https://ai-guide.md/considerations/): Security, maintenance, versioning, and compliance factors
+
+## Community Resources
+- [GitHub Repository](https://github.com/[your-repo]/ai-guide.md): Source code and issue tracking
+- [GitHub Search](https://github.com/search?q=path%3Aai-guide.md&type=code): Browse real implementations
+
+## Optional
+- [Design Philosophy Details](https://ai-guide.md/#philosophy): Token efficiency and architectural principles
