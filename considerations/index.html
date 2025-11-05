@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Implementation Considerations - ai-guide.md</title>
+    <meta name="description" content="Critical security, maintenance, and quality considerations when creating or using ai-guide.md files.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        'spec': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        .prose-spec code {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Header -->
+    <header class="bg-white border-b-2 border-red-600">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+                    <span class="text-3xl">⚠️</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Implementation Considerations</h1>
+                <p class="text-xl text-gray-600 mb-6 font-medium max-w-3xl mx-auto">
+                    Security, maintenance, and quality factors for creating and consuming ai-guide.md specifications
+                </p>
+                <a href="index.html" class="inline-block px-6 py-3 bg-white text-spec-600 font-semibold rounded-lg border-2 border-spec-600 hover:bg-spec-50 transition-colors">
+                    ← Back to Specification
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-6 py-4 text-sm">
+                <a href="#security" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Security</a>
+                <a href="#maintenance" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Maintenance</a>
+                <a href="#versioning" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Versioning</a>
+                <a href="#quality" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Quality</a>
+                <a href="#legal" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Legal</a>
+                <a href="#consumers" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">For Consumers</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Security Section -->
+        <section id="security" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Security Considerations</h2>
+
+            <div class="bg-red-50 border-l-4 border-red-600 p-6 mb-8">
+                <p class="font-semibold text-gray-900 mb-2">Critical Warning</p>
+                <p class="text-gray-700">
+                    ai-guide.md files can expose security vulnerabilities if not carefully written. These specifications provide a roadmap readable by both helpful agents and malicious actors.
+                </p>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">What NOT to Include</h3>
+            <ul class="list-disc ml-6 space-y-3 text-gray-700 mb-6">
+                <li><strong>Actual secrets or credentials:</strong> Never include API keys, passwords, tokens, or any credentials, even as examples. Use placeholders like <code class="bg-gray-100 px-2 py-1 rounded text-sm text-spec-700 border border-gray-200">YOUR_API_KEY</code> instead.</li>
+                <li><strong>Internal system details:</strong> Avoid exposing internal IP addresses, database names, server architectures, or infrastructure details.</li>
+                <li><strong>Unpatched vulnerabilities:</strong> Do not document known security issues that remain unresolved.</li>
+                <li><strong>Admin/privileged endpoints without context:</strong> If documenting administrative functions, make authorization requirements explicit and prominent.</li>
+                <li><strong>Rate limit specifics that enable abuse:</strong> Instead of "You can make 1000 requests before rate limiting," state "Rate limits apply per account."</li>
+                <li><strong>Bypass techniques:</strong> Never document methods to circumvent security measures, including deprecated approaches.</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Security-Conscious Documentation</h3>
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">Authentication Requirements</h4>
+                    <p class="text-gray-700 mb-4">Be explicit about required authentication without documenting bypass methods.</p>
+                    <pre class="bg-gray-900 text-gray-300 p-4 rounded text-sm overflow-x-auto"><code>## Prerequisites
+- Auth: Bearer token in Authorization header
+- Get token: POST /auth/login
+- Token expires: 1 hour</code></pre>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">Rate Limiting (General)</h4>
+                    <p class="text-gray-700 mb-4">Acknowledge rate limits without providing exact thresholds for abuse.</p>
+                    <pre class="bg-gray-900 text-gray-300 p-4 rounded text-sm overflow-x-auto"><code>## Known Issues
+- Rate limits apply to all endpoints
+- Implement exponential backoff
+- Monitor 429 responses</code></pre>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">Authorization Levels</h4>
+                    <p class="text-gray-700 mb-4">Make permission requirements clear from the start.</p>
+                    <pre class="bg-gray-900 text-gray-300 p-4 rounded text-sm overflow-x-auto"><code>## Action Reference
+- Admin only: /admin/* endpoints
+- User must own resource: /users/{id}/edit
+- Public: /products (read-only)</code></pre>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Security Review Checklist</h3>
+            <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
+                <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Have you removed all credentials and secrets?</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Could this guide help someone bypass authentication?</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Are privileged operations clearly marked as requiring authorization?</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Has your security team reviewed this before publishing?</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Does this expose any internal architecture unnecessarily?</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Could the "Known Issues" section be misinterpreted as attack vectors?</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Are rate limits and abuse prevention measures mentioned?</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Is this file appropriate for your threat model?</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6">
+                <p class="font-semibold text-gray-900 mb-2">Documentation Practices</p>
+                <p class="text-gray-700 mb-3">
+                    <strong class="text-red-700">Avoid:</strong> "Need to bypass rate limiting? Add X-Internal-Request: true header"
+                </p>
+                <p class="text-gray-700">
+                    <strong class="text-green-700">Prefer:</strong> "Rate limits apply to all requests. Contact support for higher limits."
+                </p>
+            </div>
+        </section>
+
+        <!-- Maintenance Section -->
+        <section id="maintenance" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Maintenance and Updates</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Maintenance Requirements</h3>
+            <p class="text-gray-700 mb-4">
+                ai-guide.md requires ongoing maintenance. Outdated specifications cause AI agents to use incorrect information, potentially breaking implementations. An outdated guide can be more harmful than no guide at all.
+            </p>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6 mb-8">
+                <p class="font-semibold text-gray-900 mb-2">Operational Risk</p>
+                <p class="text-gray-700">
+                    Outdated ai-guide.md specifications can cause agents to make requests to deprecated endpoints, use incorrect parameters, or violate updated security policies. This may result in production incidents.
+                </p>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Update Requirements</h3>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">Mandatory Updates</h4>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>Breaking API changes:</strong> Deprecated endpoints, modified parameters, authentication changes</li>
+                <li><strong>Security updates:</strong> New security requirements, modified authorization models</li>
+                <li><strong>Major feature additions:</strong> If the feature is among the most common operations, it should be added</li>
+                <li><strong>Common support issues:</strong> Frequently asked questions indicate missing documentation</li>
+                <li><strong>Production incident discoveries:</strong> New edge cases or failure modes discovered in operation</li>
+            </ul>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">Optional Updates</h4>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li>Minor version increments without usage changes</li>
+                <li>Rarely-used new features</li>
+                <li>Performance optimizations not affecting the interface</li>
+                <li>Internal refactoring</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Automation Approaches</h3>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">Test-Driven Generation</h4>
+                    <p class="text-gray-700 mb-4">Extract ai-guide.md from integration tests. When tests pass, guide remains current.</p>
+                    <pre class="bg-gray-900 text-gray-300 p-4 rounded text-sm overflow-x-auto"><code># Generate from test suite
+npm run test:generate-guide</code></pre>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">CI/CD Validation</h4>
+                    <p class="text-gray-700 mb-4">Add checks to ensure examples in ai-guide.md remain functional.</p>
+                    <pre class="bg-gray-900 text-gray-300 p-4 rounded text-sm overflow-x-auto"><code># Fail build if guide is stale
+./scripts/validate-ai-guide.sh</code></pre>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">Version Tracking</h4>
+                    <p class="text-gray-700 mb-4">Include last-updated date and compatible API versions.</p>
+                    <pre class="bg-gray-900 text-gray-300 p-4 rounded text-sm overflow-x-auto"><code># ai-guide.md v1.2.0
+Last-Updated: 2025-11-04
+Compatible-With: api@2.x</code></pre>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Maintenance Checklist</h3>
+            <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
+                <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Include ai-guide.md in documentation review process</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Assign ownership (who maintains updates?)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Configure alerts for API changes</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Test examples quarterly</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Review issue trackers and support tickets for new known issues</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Include updates in release checklists</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Monitor agent error rates to detect stale information</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-blue-50 border-l-4 border-spec-600 p-6">
+                <p class="font-semibold text-gray-900 mb-2">Recommendation</p>
+                <p class="text-gray-700">
+                    Maintain a changelog at the end of your ai-guide.md file. This helps both humans and agents understand what changed and when.
+                </p>
+            </div>
+        </section>
+
+        <!-- Versioning Section -->
+        <section id="versioning" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Versioning Strategy</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Rationale for Versioning</h3>
+            <p class="text-gray-700 mb-4">Without versioning, AI agents cannot determine whether information is current. Consequences include:</p>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li>Agents using deprecated endpoints</li>
+                <li>Confusion when API behavior diverges from guide</li>
+                <li>Unclear migration paths during breaking changes</li>
+                <li>Complicated debugging when issues arise</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Recommended Format</h3>
+            <pre class="bg-gray-900 text-gray-300 p-6 rounded overflow-x-auto mb-6"><code># ai-guide.md for YourAPI
+
+**Version:** 2.1.0  
+**Last Updated:** 2025-11-04  
+**Compatible With:** API v2.0.0 - v2.9.x  
+**Deprecation Date:** None  
+
+## Changelog
+### 2.1.0 (2025-11-04)
+- Added new payment endpoints
+- Updated authentication flow
+- Removed deprecated /v1/checkout
+
+### 2.0.0 (2025-09-15)
+- Breaking: Changed authentication to OAuth2
+- Removed API key support</code></pre>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Version Compatibility Matrix</h3>
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full bg-white border border-gray-300">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Guide Version</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">API Version</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Status</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">3.0.0</td>
+                            <td class="px-6 py-4 text-sm text-gray-700">v3.x</td>
+                            <td class="px-6 py-4 text-sm text-green-700 font-semibold">Current</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Latest features, OAuth2</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">2.1.0</td>
+                            <td class="px-6 py-4 text-sm text-gray-700">v2.x</td>
+                            <td class="px-6 py-4 text-sm text-blue-700 font-semibold">Supported</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Maintained until 2026-01-01</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">1.5.0</td>
+                            <td class="px-6 py-4 text-sm text-gray-700">v1.x</td>
+                            <td class="px-6 py-4 text-sm text-red-700 font-semibold">Deprecated</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">Use v2+ guide, v1 API sunset 2025-12-31</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Managing Breaking Changes</h3>
+            <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6 mb-6">
+                <p class="font-semibold text-gray-900 mb-3">Breaking Change Protocol:</p>
+                <ol class="list-decimal ml-6 space-y-2 text-gray-700">
+                    <li>Publish new ai-guide.md version alongside new API version</li>
+                    <li>Maintain previous version at <code class="bg-gray-100 px-2 py-1 rounded text-sm text-spec-700 border border-gray-200">/ai-guide-v1.md</code></li>
+                    <li>Add clear deprecation notices to previous guide</li>
+                    <li>Provide migration documentation in both versions</li>
+                    <li>Establish sunset date for previous guide</li>
+                </ol>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Multi-Version Support</h3>
+            <pre class="bg-gray-900 text-gray-300 p-6 rounded overflow-x-auto mb-6"><code>/.well-known/ai-guide.md          → Latest (v3)
+/.well-known/ai-guide-v2.md        → v2 (supported)
+/.well-known/ai-guide-v1.md        → v1 (deprecated)
+
+# Or use path versioning
+/v3/.well-known/ai-guide.md
+/v2/.well-known/ai-guide.md</code></pre>
+        </section>
+
+        <!-- Quality Section -->
+        <section id="quality" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Quality Standards</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Quality Characteristics</h3>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">✓ Accuracy</h4>
+                    <p class="text-gray-700">Every example must function as written. Untested examples are worse than no examples—they actively harm users.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">✓ Currency</h4>
+                    <p class="text-gray-700">Information must reflect current API behavior. An accurate 2023 guide becomes dangerous in 2025 if the API changed.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">✓ Completeness (for common cases)</h4>
+                    <p class="text-gray-700">Cover the 80% use case thoroughly. Comprehensive coverage belongs in full documentation.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">✓ Verification</h4>
+                    <p class="text-gray-700">Extract code examples from passing tests. If you cannot test it, exclude it.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">✓ Conciseness</h4>
+                    <p class="text-gray-700">Shorter is preferable. Each unnecessary word increases token count and reduces clarity.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-3">✓ Actionability</h4>
+                    <p class="text-gray-700">Every line should enable immediate action. Exclude theory, architecture, and historical context.</p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Quality Assessment Matrix</h3>
+
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full bg-white border border-gray-300">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Criterion</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Acceptable</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Requires Revision</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Can agents copy examples directly?</td>
+                            <td class="px-6 py-4 text-sm text-green-700">Examples run without modification</td>
+                            <td class="px-6 py-4 text-sm text-red-700">Require modification to function</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Number of known issues documented</td>
+                            <td class="px-6 py-4 text-sm text-green-700">Most critical issues</td>
+                            <td class="px-6 py-4 text-sm text-red-700">0 (incomplete) or excessive</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Action reference scope</td>
+                            <td class="px-6 py-4 text-sm text-green-700">Most common operations</td>
+                            <td class="px-6 py-4 text-sm text-red-700">Excessive (defer to full documentation)</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Last verification date</td>
+                            <td class="px-6 py-4 text-sm text-green-700">Within past week</td>
+                            <td class="px-6 py-4 text-sm text-red-700">Over 6 months ago</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Reading time</td>
+                            <td class="px-6 py-4 text-sm text-green-700">2-3 minutes</td>
+                            <td class="px-6 py-4 text-sm text-red-700">10+ minutes (too long)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Common Quality Issues</h3>
+
+            <div class="space-y-6">
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Over-Comprehensive Documentation</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Attempting to document all possible features.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Document only the most common operations. Reference full documentation for additional features.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Outdated Examples</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Code examples use deprecated syntax or endpoints.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Generate examples from tests. Include "last tested" timestamp.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Missing Context</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Examples assume unstated knowledge.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Add Prerequisites section. Ensure examples are self-contained.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Inappropriate Abstraction Level</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Documentation is either too granular (individual functions) or too abstract (vague patterns).</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Focus on complete, minimal working examples for specific tasks.</p>
+                </div>
+            </div>
+
+            <div class="bg-green-50 border-l-4 border-green-600 p-6 mt-8">
+                <p class="font-semibold text-gray-900 mb-2">Validation Test</p>
+                <p class="text-gray-700">
+                    Provide your ai-guide.md to an AI agent and request completion of the top 3 documented tasks. If the agent succeeds on first attempt, quality is acceptable. Otherwise, revision is needed.
+                </p>
+            </div>
+        </section>
+
+        <!-- Legal Section -->
+        <section id="legal" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Legal and Compliance</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Terms of Service Implications</h3>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6 mb-6">
+                <p class="font-semibold text-gray-900 mb-2">Legal Considerations</p>
+                <p class="text-gray-700">
+                    Your ai-guide.md becomes part of how users interact with your service. It may carry legal implications similar to API documentation.
+                </p>
+            </div>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">Key Issues</h4>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>Liability:</strong> If your guide instructs agents to perform actions that violate your Terms of Service, who bears responsibility?</li>
+                <li><strong>Rate Limits:</strong> If you document approaches that technically comply with rate limits but violate usage policies, is that permissible?</li>
+                <li><strong>Data Access:</strong> Does documenting endpoints constitute implicit permission to access or scrape data?</li>
+                <li><strong>Warranty:</strong> Include disclaimers that information is provided "as-is" without guarantee of accuracy or fitness.</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Regulatory Compliance</h3>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">Regulated Industries</h4>
+            <p class="text-gray-700 mb-4">For organizations in finance, healthcare, government, or other regulated sectors:</p>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>Legal Review Required:</strong> Obtain legal team approval before publishing ai-guide.md</li>
+                <li><strong>Compliance Validation:</strong> Ensure documentation does not enable non-compliant behavior</li>
+                <li><strong>Audit Trail:</strong> Maintain versioned history of all ai-guide.md changes</li>
+                <li><strong>Restricted Access:</strong> Consider authentication requirements for sensitive systems</li>
+            </ul>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">Privacy Requirements</h4>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li>Exclude examples containing real user data, even if anonymized</li>
+                <li>Document privacy requirements in Prerequisites section</li>
+                <li>Be explicit about data retention and deletion endpoints</li>
+                <li>If GDPR/CCPA applies, document user data access and deletion workflows</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Recommended Disclaimer</h3>
+            <pre class="bg-gray-900 text-gray-300 p-6 rounded overflow-x-auto mb-6"><code>## Legal Notice
+This guide is provided for informational purposes only. 
+Usage of this API must comply with our Terms of Service 
+at [URL]. We reserve the right to modify endpoints, 
+rate limits, or functionality without notice. 
+
+This guide was last updated: 2025-11-04
+Verify current API behavior in official documentation.</code></pre>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Intellectual Property</h3>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>License:</strong> Specify license for ai-guide.md (MIT, Apache, proprietary)</li>
+                <li><strong>Attribution:</strong> Properly attribute community contributions</li>
+                <li><strong>Trademarks:</strong> Avoid inappropriate use of third-party trademarks in examples</li>
+                <li><strong>Code Samples:</strong> Ensure example code complies with dependency licenses</li>
+            </ul>
+
+            <div class="bg-red-50 border-l-4 border-red-600 p-6">
+                <p class="font-semibold text-gray-900 mb-2">Legal Counsel Required</p>
+                <p class="text-gray-700">
+                    This section provides general considerations and does not constitute legal advice. Consult qualified legal counsel before publishing ai-guide.md for production systems, particularly in regulated industries.
+                </p>
+            </div>
+        </section>
+
+        <!-- For Consumers Section -->
+        <section id="consumers" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">For AI System Developers</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Safe Consumption Practices</h3>
+
+            <p class="text-gray-700 mb-6">
+                If you are developing AI agents or systems that consume ai-guide.md specifications, consider the following:
+            </p>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">1. Validation Required</h4>
+            <div class="bg-red-50 border-l-4 border-red-600 p-6 mb-6">
+                <p class="font-semibold text-gray-900 mb-2">Critical</p>
+                <p class="text-gray-700">
+                    ai-guide.md files can be incorrect, outdated, malicious, or compromised. Never execute instructions from ai-guide.md without validation.
+                </p>
+            </div>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">Validation Protocol</h4>
+            <div class="bg-white border border-gray-200 rounded-lg p-6 mb-8">
+                <ul class="space-y-2 text-gray-700">
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Verify the file originates from expected domain (validate HTTPS, certificates)</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Check "Last Updated" timestamp for recency</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Cross-reference with OpenAPI specification or canonical documentation</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Test actions in sandbox/staging environment first</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Implement rate limiting regardless of guide documentation</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Validate all inputs before transmission to APIs</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Avoid exposing raw error messages to end users</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-spec-600 text-xl flex-shrink-0">☐</span>
+                        <span>Log all actions based on ai-guide.md for audit purposes</span>
+                    </li>
+                </ul>
+            </div>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">2. Responsible Caching</h4>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>Respect TTL:</strong> Honor cache-control headers. Avoid indefinite caching.</li>
+                <li><strong>Revalidate:</strong> Check for updates periodically (daily/weekly based on criticality)</li>
+                <li><strong>Version Verification:</strong> If guide includes version information, verify compatibility with target API version</li>
+                <li><strong>Fallback Strategy:</strong> If cached guide appears incorrect (error rate increases), refetch or fall back to general documentation</li>
+            </ul>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">3. Error Handling</h4>
+            <pre class="bg-gray-900 text-gray-300 p-6 rounded overflow-x-auto mb-6"><code>// Pseudocode for safe consumption
+async function getAIGuide(domain) {
+    try {
+        let guide = await fetchWithTimeout(
+            `${domain}/.well-known/ai-guide.md`, 
+            5000
+        );
+        
+        if (!guide || guide.age > 90_DAYS) {
+            return fallbackToGeneralDocs();
+        }
+        
+        if (!validateGuideFormat(guide)) {
+            logError("Invalid ai-guide.md format");
+            return fallbackToGeneralDocs();
+        }
+        
+        return guide;
+    } catch (error) {
+        // Graceful degradation - continue without guide
+        return fallbackToGeneralDocs();
+    }
+}</code></pre>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6 text-gray-800">4. Security for Consumers</h4>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>MITM Protection:</strong> Only fetch over HTTPS with certificate validation</li>
+                <li><strong>Content Validation:</strong> Parse markdown safely - never eval() or execute code from guides</li>
+                <li><strong>Injection Prevention:</strong> Sanitize values from ai-guide.md before use in queries</li>
+                <li><strong>Privilege Escalation:</strong> Do not automatically use administrative endpoints even if listed</li>
+                <li><strong>Credential Management:</strong> Never extract credentials from examples</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Handling Documentation Conflicts</h3>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6 mb-6">
+                <p class="font-semibold text-gray-900 mb-3">Conflict Resolution Priority:</p>
+                <ol class="list-decimal ml-6 space-y-2 text-gray-700">
+                    <li>Actual API behavior (make test request)</li>
+                    <li>Official OpenAPI/Swagger specification</li>
+                    <li>Official documentation website</li>
+                    <li>ai-guide.md (if recent and from trusted source)</li>
+                    <li>Community documentation</li>
+                </ol>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">User Privacy Protection</h3>
+            <p class="text-gray-700 mb-4">When building consumer-facing AI products that use ai-guide.md:</p>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li>Do not transmit user data to third-party APIs simply because ai-guide.md facilitates it</li>
+                <li>Respect user consent and privacy preferences</li>
+                <li>Log AI actions based on guides for transparency</li>
+                <li>Provide opt-out mechanisms for AI agent actions</li>
+                <li>Be transparent about external service connections</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Error Handling Recommendations</h3>
+            <pre class="bg-gray-900 text-gray-300 p-6 rounded overflow-x-auto mb-6"><code>## When ai-guide.md Instructions Fail
+
+1. Log failure with guide version and attempted action
+2. Fall back to general documentation or manual process
+3. Validate guide currency before retry attempts
+4. Report persistent failures to guide maintainers
+5. Notify users when AI cannot complete task automatically
+
+Example user message:
+"I found guidance for this task, but it appears outdated. 
+Would you prefer I try the general approach or 
+show you the manual steps?"</code></pre>
+
+            <div class="bg-blue-50 border-l-4 border-spec-600 p-6">
+                <p class="font-semibold text-gray-900 mb-2">Guiding Principle</p>
+                <p class="text-gray-700">
+                    Use ai-guide.md to accelerate common cases, but maintain fallbacks and validation. Treat guides as suggestions rather than authoritative instructions.
+                </p>
+            </div>
+        </section>
+
+        <!-- Pre-Publication Checklist -->
+        <section id="checklist" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Pre-Publication Checklist</h2>
+
+            <p class="text-gray-700 mb-6">Review this comprehensive checklist before publishing your ai-guide.md:</p>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Security Checklist -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-900">Security</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>No credentials, API keys, or secrets included</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>No internal IP addresses or infrastructure details</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Admin endpoints clearly marked with auth requirements</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Security team review completed (if applicable)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Rate limits mentioned without exploitation details</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>No documented security bypasses or workarounds</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quality Checklist -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-900">Quality</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>All code examples tested and functional</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Examples use placeholder values (not real data)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Action reference covers most common tasks</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Known issues include top failure modes</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Guide is concise (under 200 lines ideally)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Prerequisites section lists all requirements</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Mental model section exists and is clear</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Maintenance Checklist -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-900">Maintenance</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Version number included</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Last-updated date included</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Compatible API versions specified</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Owner/maintainer assigned</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Update process documented</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Included in release checklist</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Changelog initiated</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Discoverability Checklist -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-900">Discoverability</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>File placed in /.well-known/ or repository root</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>robots.txt updated (if web API)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>HTTP header added (optional, if web API)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Package metadata updated (if npm/PyPI)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Link added to README.md</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Legal Checklist -->
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-900">Legal</h3>
+                    <ul class="space-y-2 text-gray-700 text-sm">
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Legal team review (if required)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Compliance validated (regulated industries)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>License specified</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Disclaimer included</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>Privacy considerations addressed</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-spec-600 text-lg flex-shrink-0">☐</span>
+                            <span>ToS compatibility verified</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anti-Patterns Section -->
+        <section id="antipatterns" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Common Pitfalls</h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white border-l-4 border-red-500 p-6 rounded-r-lg">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Excessive Coverage</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Attempting to document every endpoint and parameter.</p>
+                    <p class="text-gray-700 mb-2"><strong>Impact:</strong> Defeats quick reference purpose. Agents waste time parsing comprehensive documentation.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Document only the most common use cases. Link to full documentation.</p>
+                </div>
+
+                <div class="bg-white border-l-4 border-red-500 p-6 rounded-r-lg">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Outdated Specifications</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Created once, never updated.</p>
+                    <p class="text-gray-700 mb-2"><strong>Impact:</strong> Agents break production using deprecated endpoints. Worse than no guide.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Add to release checklist. Include "last tested" timestamp.</p>
+                </div>
+
+                <div class="bg-white border-l-4 border-red-500 p-6 rounded-r-lg">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Security Vulnerabilities</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Documents methods to bypass restrictions or access admin functions.</p>
+                    <p class="text-gray-700 mb-2"><strong>Impact:</strong> Provides attackers with exploitation roadmap.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Security review before publication. Remove internal details.</p>
+                </div>
+
+                <div class="bg-white border-l-4 border-red-500 p-6 rounded-r-lg">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Theoretical Explanations</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Explains architecture and design decisions instead of actions.</p>
+                    <p class="text-gray-700 mb-2"><strong>Impact:</strong> Agents need "do this," not "here's why we built it this way."</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Focus on actionable patterns, not explanations.</p>
+                </div>
+
+                <div class="bg-white border-l-4 border-red-500 p-6 rounded-r-lg">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Untested Examples</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Code examples that do not function.</p>
+                    <p class="text-gray-700 mb-2"><strong>Impact:</strong> Agents fail immediately upon copy-paste. Destroys trust.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Generate examples from passing tests.</p>
+                </div>
+
+                <div class="bg-white border-l-4 border-red-500 p-6 rounded-r-lg">
+                    <h4 class="text-lg font-semibold text-red-700 mb-2">Poor Discoverability</h4>
+                    <p class="text-gray-700 mb-2"><strong>Problem:</strong> Created but not placed in discoverable location.</p>
+                    <p class="text-gray-700 mb-2"><strong>Impact:</strong> Agents cannot locate it, rendering it useless.</p>
+                    <p class="text-gray-700"><strong>Solution:</strong> Follow standard locations. Add to robots.txt.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 text-gray-900 border-b-2 border-gray-200 pb-3">Additional Resources</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Validation Tools</h3>
+            <p class="text-gray-700 mb-6"><em>Community-built validators and linters for ai-guide.md files are in development</em></p>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Domain-Specific Templates</h3>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>REST APIs:</strong> See Section 6.1 in main specification</li>
+                <li><strong>GraphQL APIs:</strong> Focus on common queries and mutations</li>
+                <li><strong>Databases:</strong> See Section 6.2 in main specification</li>
+                <li><strong>CLI Tools:</strong> See Section 6.4 in main specification</li>
+                <li><strong>Component Libraries:</strong> See Section 6.3 in main specification</li>
+                <li><strong>Python Packages:</strong> Document main classes and common patterns</li>
+                <li><strong>Mobile SDKs:</strong> Platform-specific quick starts</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Production Examples</h3>
+            <p class="text-gray-700 mb-4">Browse real-world ai-guide.md implementations:</p>
+            <a href="https://github.com/search?q=path%3Aai-guide.md&type=code" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 bg-white border-2 border-gray-300 rounded-lg hover:border-spec-600 transition-colors text-gray-900 font-medium mb-6">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+                Search GitHub for ai-guide.md
+            </a>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8 text-gray-900">Support</h3>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li>Review main specification for format details</li>
+                <li>Check FAQ section for common questions</li>
+                <li>Examine complete examples across different domains</li>
+                <li>Test your guide with actual AI agents before publication</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t-2 border-gray-200 mt-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+            <p class="text-xl text-gray-900 font-semibold mb-6">
+                ai-guide.md should enhance AI agent effectiveness without creating security risks or maintenance burdens.
+            </p>
+            <p class="text-gray-600 mb-8">
+                When uncertain, start minimal, test thoroughly, and iterate based on actual usage.
+            </p>
+            <p>
+                <a href="index.html" class="text-spec-600 hover:text-spec-700 font-medium text-lg">
+                    ← Return to Specification
+                </a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

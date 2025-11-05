@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ai-guide.md - Universal Specification for AI-Native Resources</title>
+    <meta name="description" content="ai-guide.md is the universal specification for making APIs, libraries, databases, and codebases instantly actionable for AI agents. Minimize tokens to action.">
+    <meta property="og:title" content="ai-guide.md - Universal Specification for AI-Native Resources">
+    <meta property="og:description" content="Technical specification for AI-native documentation. Decision trees over reference documentation.">
+    <meta property="og:type" content="website">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        'spec': {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        .prose-spec {
+            color: #1e293b;
+        }
+        
+        .prose-spec h2 {
+            color: #0f172a;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        
+        .prose-spec h3 {
+            color: #334155;
+            font-weight: 600;
+        }
+        
+        .prose-spec h4 {
+            color: #475569;
+            font-weight: 600;
+        }
+        
+        .prose-spec code {
+            background-color: #f1f5f9;
+            color: #0369a1;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-size: 0.875em;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .prose-spec pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            border-radius: 0.5rem;
+            border: 1px solid #334155;
+        }
+        
+        .prose-spec pre code {
+            background: none;
+            color: inherit;
+            border: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Header -->
+    <header class="bg-white border-b-2 border-spec-600">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">ai-guide.md</h1>
+                <p class="text-xl text-gray-600 mb-6 font-medium">Universal Specification for AI-Native Resources</p>
+                <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-8">
+                    A structured approach to documentation that prioritizes intent-to-action mappings over comprehensive reference material, enabling AI agents to locate necessary information efficiently.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#getting-started" class="inline-block px-6 py-3 bg-spec-600 text-white font-semibold rounded-lg hover:bg-spec-700 transition-colors">
+                        Getting Started
+                    </a>
+                    <a href="https://github.com/search?q=path%3Aai-guide.md&type=code" target="_blank" class="inline-block px-6 py-3 bg-white text-spec-600 font-semibold rounded-lg border-2 border-spec-600 hover:bg-spec-50 transition-colors">
+                        Browse Examples →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-6 py-4 text-sm">
+                <a href="#what" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Overview</a>
+                <a href="#why" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Rationale</a>
+                <a href="#getting-started" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Getting Started</a>
+                <a href="#specification" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Specification</a>
+                <a href="#discovery" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Discovery</a>
+                <a href="#examples" class="text-gray-600 hover:text-spec-600 font-medium transition-colors">Examples</a>
+                <a href="considerations/" class="text-red-600 hover:text-red-700 font-semibold transition-colors">⚠️ Considerations</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- What Section -->
+        <section id="what" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">1. Overview</h2>
+            <p class="text-lg mb-6">
+                <strong>ai-guide.md</strong> is a documentation specification designed to make APIs, libraries, databases, and codebases immediately usable by AI agents. Rather than requiring agents to parse extensive documentation and infer appropriate actions, ai-guide.md provides direct mappings between user intent and implementation.
+            </p>
+            
+            <div class="bg-blue-50 border-l-4 border-spec-600 p-6 mb-8">
+                <p class="font-semibold text-gray-900 mb-2">Design Principle</p>
+                <p class="text-gray-700">
+                    An AI agent should locate the necessary implementation details in minimal tokens. This specification emphasizes actionable information over comprehensive explanation: "how do I accomplish X?" rather than "what are all possible operations?"
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Action Reference</h3>
+                    <p class="text-gray-700">Direct mapping from user intent to specific implementation. "Need to detect VPN usage?" maps to exact endpoint or function call.</p>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Common Patterns</h3>
+                    <p class="text-gray-700">Pre-composed sequences for typical multi-step workflows. Production-ready implementations for standard use cases.</p>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Mental Models</h3>
+                    <p class="text-gray-700">Concise explanations of system behavior and constraints. Core concepts without implementation details.</p>
+                </div>
+                <div class="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Known Issues</h3>
+                    <p class="text-gray-700">Critical failure modes and common implementation errors. Edge cases that typically require debugging time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Section -->
+        <section id="why" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">2. Rationale</h2>
+            
+            <h3 class="text-2xl font-semibold mb-4 mt-8">2.1 Current State</h3>
+            <p class="mb-4">AI agents currently expend significant context window capacity parsing documentation designed for human consumption:</p>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li>Reference documentation assumes sequential reading and narrative comprehension</li>
+                <li>Agents require intent-to-action mappings rather than architectural explanations</li>
+                <li>Common implementation patterns are distributed across tutorials and example repositories</li>
+                <li>Critical edge cases and failure modes are often found only in issue trackers and community forums</li>
+                <li>Each agent interaction independently rediscovers the same information</li>
+            </ul>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">2.2 Proposed Approach</h3>
+            <p class="mb-4">ai-guide.md restructures the documentation model:</p>
+            <ul class="list-disc ml-6 space-y-2 text-gray-700 mb-6">
+                <li><strong>Intent-to-Action Mapping:</strong> Direct paths from desired outcome to implementation</li>
+                <li><strong>Pattern Prioritization:</strong> Document the frequently-used operations rather than enumerating all possible operations</li>
+                <li><strong>Explicit Failure Modes:</strong> Surface known issues at specification level rather than through discovery</li>
+                <li><strong>Token Efficiency:</strong> Optimized for machine parsing rather than human narrative flow</li>
+            </ul>
+        </section>
+
+        <!-- Getting Started Section -->
+        <section id="getting-started" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">3. Getting Started</h2>
+            
+            <h3 class="text-2xl font-semibold mb-4 mt-8">3.1 Basic Template</h3>
+            <p class="mb-4">Begin with this template structure and populate with resource-specific information:</p>
+
+            <pre class="p-6 overflow-x-auto mb-6"><code># ai-guide.md - [Your Resource Name]
+
+## Action Reference
+- Need to [outcome]? → [specific action/endpoint/function]
+- Need to [outcome]? → [specific action/endpoint/function]
+- Need to [outcome]? → [specific action/endpoint/function]
+
+## Common Patterns
+1. [Use case name]: [step 1] + [step 2] + [step 3]
+2. [Use case name]: [step 1] + [step 2]
+
+## Mental Model
+[One sentence explaining how this actually works]
+
+## Known Issues
+- Don't [common mistake]: [why/consequence]
+- Always [required step]: [why]
+
+## Examples
+```[language]
+[Minimal working code that runs immediately]
+```</code></pre>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">3.2 Implementation Steps</h3>
+            <ol class="list-decimal ml-6 space-y-3 text-gray-700 mb-6">
+                <li><strong>Identify common operations:</strong> List the most frequently performed operations with your resource</li>
+                <li><strong>Create direct mappings:</strong> Map each operation to the specific code, endpoint, or function required</li>
+                <li><strong>Document multi-step patterns:</strong> Capture sequential operations that users typically perform together</li>
+                <li><strong>List failure modes:</strong> Document the most common implementation errors and their consequences</li>
+                <li><strong>Provide working example:</strong> Include one complete, executable example</li>
+            </ol>
+
+            <div class="bg-yellow-50 border-l-4 border-yellow-600 p-6">
+                <p class="font-semibold text-gray-900 mb-2">Scope Constraint</p>
+                <p class="text-gray-700">
+                    Do not attempt comprehensive coverage. Focus on frequent operations rather than documenting every feature. ai-guide.md prioritizes <em>action</em> over <em>understanding</em>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Specification Section -->
+        <section id="specification" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">4. Technical Specification</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">4.1 Action Reference (Required)</h3>
+            <p class="mb-4">Maps user intent to implementation in simple conditional format. Each entry should be immediately actionable.</p>
+            <pre class="p-6 overflow-x-auto mb-4"><code>## Action Reference
+- Need to [specific outcome]? → [exact action]
+- Need to [specific outcome]? → [exact action]</code></pre>
+
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <h4 class="text-lg font-semibold mb-3">Examples:</h4>
+                <div class="space-y-2 font-mono text-sm text-gray-700">
+                    <div><code class="bg-gray-100">- Need to authenticate? → POST /auth/login with {email, password}</code></div>
+                    <div><code class="bg-gray-100">- Need to list users? → GET /users?limit=20</code></div>
+                    <div><code class="bg-gray-100">- Need to upload file? → POST /files with multipart/form-data</code></div>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">4.2 Common Patterns (Required)</h3>
+            <p class="mb-4">Pre-composed sequences for typical multi-step workflows. Focus on actual usage rather than theoretical capabilities.</p>
+            <pre class="p-6 overflow-x-auto mb-4"><code>## Common Patterns
+1. [Use case]: [step 1] + [step 2] + [step 3]
+2. [Use case]: [step 1] + [step 2]</code></pre>
+
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <h4 class="text-lg font-semibold mb-3">Examples:</h4>
+                <p class="mb-2"><strong>E-commerce checkout:</strong> validate cart + calculate tax + create payment intent + confirm order</p>
+                <p><strong>User onboarding:</strong> create account + send verification email + log first session</p>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">4.3 Mental Model (Optional, Recommended)</h3>
+            <p class="mb-4">Concise explanation of system behavior and constraints.</p>
+            <pre class="p-6 overflow-x-auto mb-4"><code>## Mental Model
+[How this thing actually works in one sentence]</code></pre>
+
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <h4 class="text-lg font-semibold mb-3">Examples:</h4>
+                <p class="mb-2">"Users are soft-deleted, posts are immutable, comments are nested 3 levels max."</p>
+                <p>"All writes go to primary DB, reads can use replicas, cache invalidates on write."</p>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">4.4 Known Issues (Optional, Recommended)</h3>
+            <p class="mb-4">Critical failure modes and edge cases. Information typically discovered through debugging or found in issue trackers.</p>
+            <pre class="p-6 overflow-x-auto mb-4"><code>## Known Issues
+- Don't [common mistake]: [why/consequence]
+- Always [required step]: [why]
+- Never [antipattern]: [why]</code></pre>
+
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <h4 class="text-lg font-semibold mb-3">Examples:</h4>
+                <p class="mb-2"><strong>Don't</strong> call /sync endpoint more than once per minute: rate limited, will return 429</p>
+                <p class="mb-2"><strong>Always</strong> check inventory before showing "in stock": inventory updates are async</p>
+                <p><strong>Never</strong> store passwords in users table: use auth.passwords with bcrypt</p>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">4.5 Examples (Optional)</h3>
+            <p class="mb-4">Minimal, executable code samples. Should run without modification. Keep examples concise and focused on common cases.</p>
+            <pre class="p-6 overflow-x-auto mb-4"><code>## Examples
+```[language]
+[Working code]
+```</code></pre>
+        </section>
+
+        <!-- Discovery Section -->
+        <section id="discovery" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">5. Discovery and Placement</h2>
+            <p class="mb-6">For ai-guide.md to function, AI agents must be able to locate the specification. Standard placement locations enable reliable discovery.</p>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">5.1 Standard Locations</h3>
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full bg-white border border-gray-300">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Resource Type</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Location</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Web APIs/SaaS</td>
+                            <td class="px-6 py-4 text-sm"><code>/.well-known/ai-guide.md</code></td>
+                            <td class="px-6 py-4 text-sm text-gray-600">https://api.stripe.com/.well-known/ai-guide.md</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Code Repositories</td>
+                            <td class="px-6 py-4 text-sm"><code>/ai-guide.md</code> (root)</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">github.com/user/repo/ai-guide.md</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">npm Packages</td>
+                            <td class="px-6 py-4 text-sm"><code>package.json</code> metadata</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">"aiGuide": "./ai-guide.md"</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 text-sm text-gray-700">Python Packages</td>
+                            <td class="px-6 py-4 text-sm"><code>pyproject.toml</code> URL</td>
+                            <td class="px-6 py-4 text-sm text-gray-600">[project.urls] "AI Guide" = "..."</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">5.2 Discovery Mechanisms</h3>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6">5.2.1 robots.txt (Recommended)</h4>
+            <pre class="p-6 overflow-x-auto mb-6"><code>User-agent: *
+Disallow: /admin
+
+# AI Agent Resources
+AI-Guide: /.well-known/ai-guide.md</code></pre>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6">5.2.2 HTTP Headers</h4>
+            <pre class="p-6 overflow-x-auto mb-6"><code>Link: &lt;/.well-known/ai-guide.md&gt;; rel="ai-guide"
+X-AI-Guide: /.well-known/ai-guide.md</code></pre>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6">5.2.3 HTML Meta Tag</h4>
+            <pre class="p-6 overflow-x-auto mb-6"><code>&lt;link rel="ai-guide" href="/.well-known/ai-guide.md" /&gt;</code></pre>
+
+            <h4 class="text-xl font-semibold mb-3 mt-6">5.2.4 OpenAPI/Swagger Extension</h4>
+            <pre class="p-6 overflow-x-auto mb-6"><code>openapi: 3.0.0
+info:
+  title: My API
+  x-ai-guide: /.well-known/ai-guide.md</code></pre>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">5.3 Discovery Flow</h3>
+            <div class="bg-gray-900 text-gray-300 p-6 rounded-lg font-mono text-sm mb-8">
+<pre>AI Agent encounters resource
+    ↓
+Check cache (seen before?)
+    ↓
+Try /.well-known/ai-guide.md
+    ↓
+Check HTTP headers
+    ↓
+Parse robots.txt
+    ↓
+Check repo root /ai-guide.md
+    ↓
+Check package metadata
+    ↓
+Fallback: search /docs/ai-guide.md</pre>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">5.4 Existing Implementations</h3>
+            <p class="mb-4">Review implementations in production environments:</p>
+            <a href="https://github.com/search?q=path%3Aai-guide.md&type=code" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 bg-white border-2 border-gray-300 rounded-lg hover:border-spec-600 transition-colors text-gray-900 font-medium">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+                </svg>
+                Search GitHub for ai-guide.md files
+            </a>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="examples" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">6. Reference Implementations</h2>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">6.1 REST API (Payment Processing)</h3>
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <pre class="p-6 overflow-x-auto bg-gray-900 text-gray-300 rounded"><code># ai-guide.md - PaymentAPI
+
+## Action Reference
+- Need to create payment? → POST /payments with {amount, currency, customer_id}
+- Need to refund? → POST /payments/{id}/refund with {amount}
+- Need to check status? → GET /payments/{id}
+- Need payment history? → GET /customers/{id}/payments?limit=50
+- Need to save card? → POST /payment-methods with {customer_id, card_token}
+
+## Common Patterns
+1. Simple checkout: create customer + create payment + confirm
+2. Subscription: create customer + attach payment method + create subscription
+3. Refund flow: get payment + verify refundable + create refund + notify customer
+4. Saved card payment: list payment methods + create payment with method_id
+
+## Mental Model
+All payments are two-phase: create (reserves) then confirm (captures). 
+Refunds are async and may take 5-10 days. Always webhook for final status.
+
+## Known Issues
+- Don't create payment without idempotency key: duplicate charges possible
+- Always verify webhook signatures: prevents spoofing
+- Never store raw card numbers: use tokens from client-side SDK
+- Check payment.status before refunding: only "succeeded" can be refunded
+- Amount must be in cents: $10.00 = 1000
+
+## Examples
+```javascript
+// Create and confirm payment
+const payment = await api.post('/payments', {
+  amount: 1000, // $10.00
+  currency: 'usd',
+  customer_id: 'cus_123',
+  idempotency_key: uuid()
+});
+
+await api.post(`/payments/${payment.id}/confirm`);
+```</code></pre>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">6.2 Database Schema</h3>
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <pre class="p-6 overflow-x-auto bg-gray-900 text-gray-300 rounded"><code># ai-guide.md - E-commerce Database
+
+## Action Reference
+- Need active products? → SELECT * FROM products WHERE status='active'
+- Need product with category? → JOIN products p, categories c ON p.category_id=c.id
+- Need to check stock? → SELECT quantity FROM inventory WHERE product_id=?
+- Need to create order? → INSERT INTO orders + INSERT INTO order_items (transactional)
+- Need to update price? → UPDATE products SET price=? WHERE id=?
+
+## Common Patterns
+1. Product listing: active products + category join + inventory check + limit 20
+2. Product detail page: product + category + inventory + related products (same category)
+3. Checkout: validate cart + check inventory + create order + decrement inventory
+4. Order history: orders + order_items join + product details
+
+## Mental Model
+Products soft-delete (status='inactive'). Inventory updates via triggers.
+Orders are immutable once placed. Prices stored in cents.
+
+## Known Issues
+- Don't DELETE products: set status='inactive' (foreign key constraints exist)
+- Always wrap order creation in transaction: order + items must be atomic
+- Check inventory.quantity > 0 before showing "in stock": no negative stock
+- Price is in cents: multiply by 100 before INSERT
+- category_id must exist: validate against categories table first
+
+## Examples
+```sql
+-- Get products for listing page
+SELECT p.id, p.name, p.price/100 as price_dollars, c.name as category,
+       i.quantity > 0 as in_stock
+FROM products p
+JOIN categories c ON p.category_id = c.id
+LEFT JOIN inventory i ON p.id = i.product_id
+WHERE p.status = 'active'
+LIMIT 20;
+```</code></pre>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">6.3 React Component Library</h3>
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <pre class="p-6 overflow-x-auto bg-gray-900 text-gray-300 rounded"><code># ai-guide.md - DesignSystem Components
+
+## Action Reference
+- Need button? → &lt;Button variant="primary"&gt;Text&lt;/Button&gt;
+- Need form input? → &lt;Input value={state} onChange={setState} label="Label" /&gt;
+- Need modal? → &lt;Modal isOpen={bool} onClose={fn}&gt;...&lt;/Modal&gt;
+- Need table? → &lt;DataTable data={array} columns={config} /&gt;
+- Need loading? → &lt;Spinner /&gt; or &lt;Button loading={true} /&gt;
+- Need icons? → &lt;Icon name="check" size={20} /&gt;
+
+## Common Patterns
+1. Form with validation: Form + Input with error + Button with loading
+2. Confirm dialog: Modal + ModalBody with question + danger Button
+3. Data table with actions: DataTable + custom column render for buttons
+4. Loading states: Spinner for page, Button loading for actions
+
+## Mental Model
+All components controlled (pass value + onChange). Theme required at root.
+Variants control styling. No uncontrolled components.
+
+## Known Issues
+- Don't forget ThemeProvider at app root: components won't style correctly
+- Never use defaultValue: always controlled (value + onChange)
+- Modal needs isOpen AND onClose: won't close without onClose handler
+- Icon names must match exactly: check /src/icons/ directory for list
+- Form doesn't auto-prevent default: add onSubmit with e.preventDefault()
+
+## Examples
+```jsx
+// Complete login form
+&lt;Form onSubmit={handleSubmit}&gt;
+  &lt;Input 
+    label="Email" 
+    type="email"
+    value={email} 
+    onChange={setEmail}
+    error={errors.email}
+  /&gt;
+  &lt;Input 
+    label="Password" 
+    type="password"
+    value={password} 
+    onChange={setPassword}
+  /&gt;
+  &lt;Button type="submit" loading={submitting}&gt;
+    Login
+  &lt;/Button&gt;
+&lt;/Form&gt;
+```</code></pre>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">6.4 CLI Tool</h3>
+            <div class="bg-white border border-gray-300 rounded-lg p-6 mb-8">
+                <pre class="p-6 overflow-x-auto bg-gray-900 text-gray-300 rounded"><code># ai-guide.md - DeployTool CLI
+
+## Action Reference
+- Need to deploy? → deploy --env production --tag v1.2.3
+- Need to rollback? → rollback --env production --version 1
+- Need to check status? → status --env production
+- Need to view logs? → logs --env production --tail 100
+- Need to run migrations? → migrate --env production --direction up
+
+## Common Patterns
+1. Standard deploy: build + test + deploy --env staging + test + deploy --env production
+2. Hotfix deploy: deploy --env production --tag hotfix-xxx --skip-tests
+3. Rollback flow: status + rollback --version N + verify + notify team
+4. Database migration: migrate up + verify + deploy app
+
+## Mental Model
+All commands idempotent. Production requires confirmation.
+State stored in S3, changes are logged to CloudWatch.
+
+## Known Issues
+- Don't deploy without --tag: will fail (tag required for production)
+- Always check status before rollback: need to know previous version
+- Never run migrate down in production: irreversible, requires backup restore
+- Can't rollback more than 5 versions: old artifacts deleted
+- Production commands prompt for confirmation: use --yes to skip in CI
+
+## Examples
+```bash
+# Deploy to production
+deploy --env production --tag v1.2.3
+
+# Rollback one version
+rollback --env production --version 1
+
+# Check current status
+status --env production
+```</code></pre>
+            </div>
+        </section>
+
+        <!-- Adoption Section -->
+        <section id="adoption" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">7. Implementation Guidelines</h2>
+
+            <div class="bg-red-50 border-l-4 border-red-600 p-6 mb-8">
+                <p class="font-semibold text-gray-900 mb-2">⚠️ Critical: Review Before Implementation</p>
+                <p class="text-gray-700 mb-3">
+                    Before creating or deploying ai-guide.md files, review security, maintenance, and legal considerations to avoid common pitfalls.
+                </p>
+                <a href="considerations/" class="inline-flex items-center gap-2 text-red-700 hover:text-red-800 font-semibold">
+                    Read Implementation Considerations →
+                </a>
+            </div>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">7.1 For Resource Maintainers</h3>
+            <ol class="list-decimal ml-6 space-y-3 text-gray-700 mb-6">
+                <li><strong>Create ai-guide.md</strong> using provided template</li>
+                <li><strong>Place in /.well-known/ or repository root</strong></li>
+                <li><strong>Add to robots.txt</strong> for agent discovery</li>
+                <li><strong>Add HTTP header</strong> if API endpoint (optional)</li>
+                <li><strong>Validate with AI agents</strong> (test with Claude, GPT, or similar)</li>
+            </ol>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">7.2 For AI Tool Developers</h3>
+            <ol class="list-decimal ml-6 space-y-3 text-gray-700 mb-6">
+                <li><strong>Implement discovery flow</strong> checking standard locations in priority order</li>
+                <li><strong>Parse ai-guide.md</strong> when agent encounters resource</li>
+                <li><strong>Prioritize ai-guide.md</strong> over general documentation in context</li>
+                <li><strong>Cache parsed specifications</strong> for performance</li>
+            </ol>
+
+            <h3 class="text-2xl font-semibold mb-4 mt-8">7.3 For Developers</h3>
+            <ol class="list-decimal ml-6 space-y-3 text-gray-700 mb-6">
+                <li><strong>Check for ai-guide.md</strong> before parsing comprehensive documentation</li>
+                <li><strong>Contribute ai-guide.md</strong> to frequently-used libraries and tools</li>
+                <li><strong>Request ai-guide.md</strong> from library maintainers</li>
+            </ol>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="mb-16 prose-spec">
+            <h2 class="text-3xl font-bold mb-6">8. Frequently Asked Questions</h2>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.1 How does this differ from AGENTS.md?</h4>
+            <p class="text-gray-700 mb-6">
+                AGENTS.md specifies project-specific coding conventions and development workflows. ai-guide.md provides usage specifications for resources (APIs, libraries, databases). These specifications serve complementary purposes: AGENTS.md defines "development practices within this project," while ai-guide.md defines "how to use this resource."
+            </p>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.2 Should existing documentation be replaced?</h4>
+            <p class="text-gray-700 mb-6">
+                No. Comprehensive documentation should be maintained. ai-guide.md serves as a quick-reference specification for AI agents, analogous to a reference card that accompanies full documentation.
+            </p>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.3 How to handle APIs with many endpoints?</h4>
+            <p class="text-gray-700 mb-6">
+                Focus on the most frequently-used operations rather than attempting comprehensive coverage. If the resource is too complex to summarize effectively, consider whether it could be simplified or modularized into smaller, more focused specifications.
+            </p>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.4 How to maintain ai-guide.md currency?</h4>
+            <p class="text-gray-700 mb-6">
+                Treat it as you would a README file. Update when introducing breaking changes or adding significant features. The constrained scope makes maintenance less resource-intensive than comprehensive documentation.
+            </p>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.5 Can multiple ai-guide.md files coexist?</h4>
+            <p class="text-gray-700 mb-6">
+                Yes. Large projects may include one specification at the repository root and domain-specific specifications in subdirectories. AI agents will use the specification closest to the relevant resource.
+            </p>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.6 What about internal/private resources?</h4>
+            <p class="text-gray-700 mb-6">
+                ai-guide.md functions equally well for internal APIs and tools. Place it in internal documentation or repository. Discovery mechanisms operate identically in private contexts.
+            </p>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.7 Is validation tooling available?</h4>
+            <p class="text-gray-700 mb-6">
+                Not currently. The specification is intentionally flexible to encourage adoption. As implementation patterns emerge, optional validation tools may be developed.
+            </p>
+
+            <h4 class="text-lg font-semibold mt-6 mb-2">8.8 How much detail should be included?</h4>
+            <p class="text-gray-700 mb-6">
+                Include enough detail for an AI agent to implement the operation without additional context. The goal is actionability, not completeness. When in doubt, test with actual AI agents and refine based on their performance.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t-2 border-gray-200 mt-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+            <p class="text-xl text-gray-900 font-semibold mb-6">Ready to implement ai-guide.md?</p>
+            
+            <div class="mb-6">
+                <a href="considerations/" class="inline-block px-8 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors mb-4">
+                    ⚠️ Review Security & Implementation Considerations
+                </a>
+            </div>
+            
+            <a href="#getting-started" class="inline-block px-8 py-3 bg-spec-600 text-white font-semibold rounded-lg hover:bg-spec-700 transition-colors mb-8">
+                Create Your Specification
+            </a>
+            <p class="text-gray-600 mb-4">
+                ai-guide.md is an open specification. No vendor dependencies, no specialized tooling required.
+            </p>
+            <p class="text-gray-600 mb-8">
+                Plain Markdown that significantly improves AI agent effectiveness.
+            </p>
+            <p>
+                <a href="https://github.com/search?q=path%3Aai-guide.md&type=code" target="_blank" class="text-spec-600 hover:text-spec-700 font-medium">
+                    Browse Implementations on GitHub
+                </a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
